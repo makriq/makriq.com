@@ -1,0 +1,117 @@
+{
+ "FlClashM": {
+  "created": "2026-05-27T08:22:01Z",
+  "languages": [
+   {
+    "name": "Dart",
+    "share": 0.795
+   },
+   {
+    "name": "Kotlin",
+    "share": 0.122
+   },
+   {
+    "name": "Go",
+    "share": 0.028
+   },
+   {
+    "name": "C++",
+    "share": 0.02
+   }
+  ]
+ },
+ "qwdtt": {
+  "created": "2026-07-03T13:12:21Z",
+  "languages": [
+   {
+    "name": "Kotlin",
+    "share": 0.672
+   },
+   {
+    "name": "Go",
+    "share": 0.305
+   },
+   {
+    "name": "Shell",
+    "share": 0.022
+   }
+  ]
+ },
+ "petrovich-assistant": {
+  "created": "2026-11-18T18:52:18Z",
+  "languages": [
+   {
+    "name": "Rust",
+    "share": 0.94
+   },
+   {
+    "name": "Python",
+    "share": 0.041
+   }
+  ]
+ },
+ "kobra-os": {
+  "created": "2026-11-27T17:56:45Z",
+  "languages": [
+   {
+    "name": "Rust",
+    "share": 0.597
+   },
+   {
+    "name": "Python",
+    "share": 0.164
+   },
+   {
+    "name": "Slint",
+    "share": 0.13
+   },
+   {
+    "name": "Shell",
+    "share": 0.06
+   }
+  ]
+ },
+ "iris": {
+  "created": "2026-12-09T07:54:31Z",
+  "languages": [
+   {
+    "name": "Kotlin",
+    "share": 0.987
+   }
+  ]
+ },
+ "vimium-c-screenshots": {
+  "created": "2026-11-22T09:47:32Z",
+  "languages": [
+   {
+    "name": "TypeScript",
+    "share": 0.957
+   },
+   {
+    "name": "HTML",
+    "share": 0.032
+   }
+  ]
+ },
+ "FlClash": {
+  "created": "2026-04-12T05:52:17Z",
+  "languages": [
+   {
+    "name": "Dart",
+    "share": 0.835
+   },
+   {
+    "name": "Kotlin",
+    "share": 0.063
+   },
+   {
+    "name": "C++",
+    "share": 0.031
+   },
+   {
+    "name": "Go",
+    "share": 0.025
+   }
+  ]
+ }
+}
