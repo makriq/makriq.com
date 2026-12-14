@@ -35,7 +35,6 @@ function card(key, p, d, meta, now) {
     ${langs(meta?.languages, p.inks)}
     <p class="since">Первый коммит ${dayYear(meta?.created ?? d?.pushed ?? new Date().toISOString())}</p>
   </div>
-  <p class="hint"><span class="hint-dot"></span>${esc(p.hint)}</p>
 </article>`;
 }
 
@@ -158,7 +157,7 @@ export function page({ snap, repos, css, now }) {
 <section class="projects" id="projects">
   <div class="sec-head">
     <h2>Проекты</h2>
-    <p>Всё открыто на GitHub. Фигуры на карточках можно трогать.</p>
+    <p>Всё открыто на GitHub.</p>
   </div>
   <div class="grid">
 ${Object.entries(PROJECTS).map(([k, p]) => card(k, p, snap.repos?.[k], repos[k], now)).join('\n')}

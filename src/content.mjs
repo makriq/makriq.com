@@ -41,7 +41,6 @@ export const PROJECTS = {
     art: 'toggle',
     inks: ['green', 'blue'],
     line: 'Обход блокировок за одной кнопкой. Внутри mihomo, NaiveProxy, ByeDPI, OlcRTC и StormDNS.',
-    hint: 'нажмите на переключатель',
     span: 7,
   },
   qwdtt: {
@@ -51,7 +50,6 @@ export const PROJECTS = {
     art: 'call',
     inks: ['blue', 'pink'],
     line: 'WireGuard через TURN-серверы VK. Для провайдера туннель выглядит как обычный звонок.',
-    hint: 'нажмите, чтобы позвонить',
     span: 5,
   },
   'petrovich-assistant': {
@@ -61,7 +59,6 @@ export const PROJECTS = {
     art: 'voice',
     inks: ['violet', 'red'],
     line: 'Голосовой помощник вместо Алисы. Живёт прямо на Станции Мини 2: таймеры, свет, Spotify, YouTube.',
-    hint: 'поводите курсором',
     span: 5,
   },
   'kobra-os': {
@@ -71,7 +68,6 @@ export const PROJECTS = {
     art: 'print',
     inks: ['teal', 'sunflower'],
     line: 'Открытая прошивка для Anycubic Kobra 2 Pro: Klipper, Moonraker, Mainsail и свой сенсорный экран.',
-    hint: 'нажмите, чтобы напечатать заново',
     span: 7,
   },
   iris: {
@@ -81,7 +77,6 @@ export const PROJECTS = {
     art: 'iris',
     inks: ['violet', 'aqua'],
     line: 'Клиент для камер iCSee без облачного приложения: эфир в HEVC, архив, события и свой сервер записей.',
-    hint: 'нажмите, чтобы сделать снимок',
     span: 4,
   },
   'vimium-c-screenshots': {
@@ -91,7 +86,6 @@ export const PROJECTS = {
     art: 'keys',
     inks: ['pink', 'violet'],
     line: 'Скриншот элемента, страницы или экрана одной клавиатурой. PNG сразу попадает в буфер обмена.',
-    hint: 'клавиши h j k l',
     span: 4,
   },
   FlClash: {
@@ -101,7 +95,6 @@ export const PROJECTS = {
     art: 'split',
     inks: ['teal', 'green'],
     line: 'Независимый форк FlClash: приватный VPN-режим и раздельное туннелирование по профилю.',
-    hint: 'нажмите, чтобы соединить',
     span: 4,
   },
 };
