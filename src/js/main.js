@@ -57,16 +57,6 @@ if (!reduce) {
   }, { passive: true });
 }
 
-/* ---------- registration control in the colophon ---------- */
-const range = document.getElementById('reg');
-const saved = store.get('reg');
-if (saved) range.value = saved;
-range.addEventListener('input', () => {
-  root.style.setProperty('--reg', range.value);
-  store.set('reg', range.value);
-  kick(1.5);
-});
-
 /* ---------- top bar and scroll ---------- */
 const bar = document.querySelector('.bar');
 const heroEl = document.querySelector('.hero');
@@ -219,7 +209,7 @@ function apply(snap) {
     calScroll.scrollLeft = calScroll.scrollWidth;
   }
   const at = document.querySelector('.snap-at');
-  if (snap.at) { at.dateTime = snap.at; at.textContent = dayYear(snap.at); }
+  if (snap.at) { at.dateTime = snap.at; at.textContent = day(snap.at); }
 }
 // "Updated N days ago" is counted from today, not from the build.
 refreshFacts(boot.snap);

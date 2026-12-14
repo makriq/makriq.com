@@ -87,7 +87,6 @@ export function page({ snap, repos, css, now }) {
   const t = { ...totals(snap), projects: Object.keys(PROJECTS).length };
   const births = Object.entries(PROJECTS).map(([key, p]) => ({ key, title: p.title, date: repos[key]?.created?.slice(0, 10) })).filter((b) => b.date);
   const days = snap.calendar?.days ?? [];
-  const usedInks = [...new Set([...PROFILE.inks, ...Object.values(PROJECTS).flatMap((p) => p.inks), ...Object.values(ORGS).flatMap((o) => o.inks)])];
   const desc = `${PROFILE.kicker}. ${PROFILE.sub}`;
   const boot = { snap, births, repos };
 
@@ -114,7 +113,7 @@ export function page({ snap, repos, css, now }) {
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<script>try{var s=localStorage.getItem('paper');if(s)document.documentElement.dataset.theme=s;var g=localStorage.getItem('reg');if(g)document.documentElement.style.setProperty('--reg',g)}catch(e){}</script>
+<script>try{var s=localStorage.getItem('paper');if(s)document.documentElement.dataset.theme=s}catch(e){}</script>
 <style>${css}</style>
 </head>
 <body>
@@ -125,7 +124,6 @@ export function page({ snap, repos, css, now }) {
     <a href="#projects">Проекты</a>
     <a href="#year">Год</a>
     <a href="#orgs">Организации</a>
-    <a href="#colophon">Выходные данные</a>
   </nav>
   <button class="paper" type="button" aria-label="Сменить бумагу: светлая или тёмная"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17Z"/></svg></button>
 </header>
@@ -188,31 +186,12 @@ ${Object.entries(ORGS).map(([org, o]) => orgBlock(org, o, snap.orgs?.[org]?.publ
   </div>
 </section>
 
-<section class="colophon" id="colophon">
-  <div class="sec-head"><h2>Выходные данные</h2></div>
-  <div class="colo">
-    <dl>
-      <div><dt>Печать</dt><dd>Плоские краски внахлёст, как на ризографе: multiply на светлой бумаге, screen на тёмной. Каждый барабан чуть сбит с&nbsp;приводки и сдвигается, когда страница движется.</dd></div>
-      <div><dt>Краски</dt><dd><ul class="inks">${usedInks.map((k) => `<li><i style="background:var(--${k})"></i>${INK[k].name} <span>${INK[k].hex}</span></li>`).join('')}</ul></dd></div>
-      <div><dt>Шрифты</dt><dd>Unbounded и Onest, обе под SIL Open Font License.</dd></div>
-      <div><dt>Цифры</dt><dd>Звёзды, релизы, загрузки и контрибуции приходят из GitHub API раз в сутки. Последний снимок: <time class="snap-at" datetime="${snap.at}">${snap.at ? dayYear(snap.at) : '—'}</time>.</dd></div>
-      <div><dt>Исходники</dt><dd><a href="${SITE.source}" rel="noopener">github.com/makriq/makriq.com</a>${ARROW}</dd></div>
-    </dl>
-    <div class="reg">
-      <svg class="reg-mark" viewBox="-60 -60 120 120" aria-hidden="true">
-        ${['blue', 'pink', 'yellow'].map((k, i) => layer(k, '<circle r="34"/><circle r="18"/><path d="M-56 0H56M0-56V56"/>', `reg${i}`, ['a', 'b', 'c'][i], 'reg-ink')).join('')}
-      </svg>
-      <label for="reg">Приводка</label>
-      <input id="reg" type="range" min="0" max="4" step="0.05" value="1" aria-describedby="reg-note">
-      <p id="reg-note" class="reg-note">0 — как в типографии, 1 — как на ризографе, дальше барабаны разбалтываются.</p>
-    </div>
-  </div>
-</section>
 </main>
 
 <footer class="foot">
   <span>makriq · ${new Date(now).getFullYear()}</span>
   <span class="foot-links"><a href="${PROFILE.github}" rel="noopener">GitHub</a>${Object.keys(ORGS).map((o) => `<a href="https://github.com/${o}" rel="noopener">${o}</a>`).join('')}</span>
+  <span class="foot-note">Цифры с GitHub, обновлены <time class="snap-at" datetime="${snap.at}">${snap.at ? day(snap.at) : '—'}</time> · <a href="${SITE.source}" rel="noopener">Исходники</a> · Шрифты Unbounded и Onest</span>
 </footer>
 
 <script type="application/json" id="boot">${JSON.stringify(boot).replace(/</g, '\\u003c')}</script>
